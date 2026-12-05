@@ -18,11 +18,3 @@ export const openCalPopup = () => {
     window.open(`https://cal.com/${CAL_LINK}`, '_blank', 'noopener,noreferrer');
   }
 };
-
-// Renders the Cal.com booking calendar inside the given element.
-export const mountCalInline = (element: HTMLElement) => {
-  const cal = getCalNs();
-  if (!cal) return false;
-  cal('inline', { elementOrSelector: element, calLink: CAL_LINK, config: CAL_CONFIG });
-  return true;
-};

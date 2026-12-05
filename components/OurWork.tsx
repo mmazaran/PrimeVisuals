@@ -38,10 +38,10 @@ const HORIZONTAL: WorkItem[] = [
 ];
 
 const VERTICAL: WorkItem[] = [
-  { id: 'v1', title: 'Waterfront Listing Reel', category: 'real-estate', src: '', poster: unsplash('1600585154340-be6161a56a0c', 800) },
-  { id: 'v2', title: 'Luxury Interior Tour', category: 'real-estate', src: '', poster: unsplash('1600607687939-ce8a6c25118c', 800) },
-  { id: 'v3', title: 'Twilight Listing Reel', category: 'real-estate', src: '', poster: unsplash('1600047509807-ba8f99d2cdde', 800) },
-  { id: 'v4', title: 'Agent Brand Reel', category: 'real-estate', src: '', poster: unsplash('1600210492486-724fe5c67fb0', 800) },
+  { id: 'v1', title: 'Horseshoe', category: 'real-estate', src: '/videos/real-estate-horseshoe.mp4', poster: '/videos/real-estate-horseshoe.jpg' },
+  { id: 'v2', title: 'Meadow Lane', category: 'real-estate', src: '/videos/real-estate-meadow-lane.mp4', poster: '/videos/real-estate-meadow-lane.jpg' },
+  { id: 'v3', title: 'Luxury Listing Tour', category: 'real-estate', src: '/videos/real-estate-reel-3.mp4', poster: '/videos/real-estate-reel-3.jpg' },
+  { id: 'v4', title: 'Estate Listing Reel', category: 'real-estate', src: '/videos/real-estate-reel-4.mp4', poster: '/videos/real-estate-reel-4.jpg' },
   { id: 'v5', title: 'Tree Project', category: 'construction', src: '/videos/construction-tree.mp4', poster: '/videos/construction-tree.jpg' },
   { id: 'v6', title: 'Pier 60', category: 'construction', src: '/videos/construction-pier-60.mp4', poster: '/videos/construction-pier-60.jpg' },
   { id: 'v7', title: 'Woodside Storm Install', category: 'construction', src: '/videos/construction-woodside-storm-install.mp4', poster: '/videos/construction-woodside-storm-install.jpg' },

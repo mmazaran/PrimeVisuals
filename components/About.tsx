@@ -2,12 +2,10 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, Target, Users, Zap, Layers, Star, Briefcase } from 'lucide-react';
 
 import { useNavigate } from 'react-router-dom';
+import { openCalPopup } from '../lib/cal';
 
 export const About: React.FC = () => {
   const navigate = useNavigate();
-  const openBooking = () => {
-    window.open('https://cal.com/primevisuals/30min', '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <div className="w-full">
@@ -277,7 +275,7 @@ export const About: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <button
-              onClick={openBooking}
+              onClick={openCalPopup}
               className="group relative px-10 py-5 bg-white text-black rounded-full font-bold text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-gray-100 via-white to-gray-100 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out opacity-50" />

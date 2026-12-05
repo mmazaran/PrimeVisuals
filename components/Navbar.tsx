@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { openCalPopup } from '../lib/cal';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -24,9 +25,6 @@ export const Navbar: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
-  const openBooking = () => {
-    window.open('https://cal.com/primevisuals/30min', '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <nav
@@ -92,7 +90,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           <button
-            onClick={openBooking}
+            onClick={openCalPopup}
             className="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-prime-100 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]"
           >
             Book Consultation
@@ -142,7 +140,7 @@ export const Navbar: React.FC = () => {
             Realtor Bookings
           </button>
           <button
-            onClick={openBooking}
+            onClick={() => { setMobileMenuOpen(false); openCalPopup(); }}
             className="w-full bg-prime-500 text-white py-3 rounded-lg font-medium mt-4"
           >
             Book Consultation

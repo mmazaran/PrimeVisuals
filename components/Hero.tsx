@@ -3,6 +3,7 @@ import { ArrowRight, X, ExternalLink, Instagram } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { AuroraText } from './magicui/AuroraText';
 import { PulsatingButton } from './magicui/PulsatingButton';
+import { openCalPopup } from '../lib/cal';
 
 
 
@@ -27,9 +28,6 @@ export const Hero: React.FC = () => {
 
   const closeModal = () => setModalType(null);
 
-  const openBooking = () => {
-    window.open('https://cal.com/primevisuals/30min', '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <section className="relative w-full overflow-hidden">
@@ -73,7 +71,7 @@ export const Hero: React.FC = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 animate-[fadeIn_1.1s_ease-out_0.6s_both] z-10 mb-20">
-          <PulsatingButton onClick={openBooking} pulseColor="#cb7a32">
+          <PulsatingButton onClick={openCalPopup} pulseColor="#cb7a32">
             <span className="relative flex items-center gap-2">
               Book a Strategy Call <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </span>

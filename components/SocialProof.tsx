@@ -14,12 +14,6 @@ const TESTIMONIALS = [
     role: "Terra Construction Group",
     quote: "Their content strategy helped us sell out 80% of our new development before construction finished.",
     image: "https://i.imgur.com/uvGVQmm.jpeg"
-  },
-  {
-    name: "Eric Clemente",
-    role: "NSE Windows",
-    quote: "Fast, professional, and incredibly stylish. They understand the luxury aesthetic perfectly.",
-    image: "https://i.imgur.com/88RrglL.jpeg"
   }
 ];
 
@@ -42,7 +36,7 @@ export const SocialProof: React.FC = () => {
           </Reveal>
         </div>
 
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {TESTIMONIALS.map((t, idx) => (
             <StaggerItem key={idx}>
               <div className="glass-panel h-full p-8 rounded-3xl border border-white/10 relative overflow-hidden hover:-translate-y-2 hover:border-prime-500/40 transition-all duration-300 group flex flex-col">

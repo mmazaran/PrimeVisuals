@@ -32,7 +32,7 @@ type WorkItem = {
 };
 
 const HORIZONTAL: WorkItem[] = [
-  { id: 'h1', title: 'Cinematic Listing Film', category: 'real-estate', src: '', poster: unsplash('1613490493576-7fde63acd811', 1920) },
+  { id: 'h1', title: 'Cinematic Listing Film', category: 'real-estate', src: '/videos/real-estate-film.mp4', poster: '/videos/real-estate-film.jpg' },
   { id: 'h2', title: 'Development Showcase', category: 'builders', src: '', poster: unsplash('1503387762-592deb58ef4e', 1400) },
   { id: 'h3', title: 'Brand Film', category: 'construction', src: '', poster: unsplash('1600596542815-27b88e39e1d7', 1400) },
 ];

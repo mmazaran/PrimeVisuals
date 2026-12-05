@@ -50,10 +50,10 @@ const VERTICAL: WorkItem[] = [
   { id: 'v10', title: 'Bryant Demo', category: 'builders', src: '/videos/builders-bryant-demo.mp4', poster: '/videos/builders-bryant-demo.jpg' },
   { id: 'v11', title: 'Lloyd Harbor', category: 'builders', src: '/videos/builders-lloyd-harbor.mp4', poster: '/videos/builders-lloyd-harbor.jpg' },
   { id: 'v12', title: 'Asharoken', category: 'builders', src: '/videos/builders-asharoken.mp4', poster: '/videos/builders-asharoken.jpg' },
-  { id: 'v13', title: 'Open House Event', category: 'events', src: '', poster: unsplash('1511795409834-ef04bbd61622', 800) },
-  { id: 'v14', title: 'Grand Opening', category: 'events', src: '', poster: unsplash('1492684223066-81342ee5ff30', 800) },
-  { id: 'v15', title: 'Golf Event', category: 'events', src: '', poster: unsplash('1535131749006-b7f58c99034b', 800) },
-  { id: 'v16', title: 'Networking Night', category: 'events', src: '', poster: unsplash('1540575467063-178a50c2df87', 800) },
+  { id: 'v13', title: 'Wedding Teaser', category: 'events', src: '/videos/events-wedding.mp4', poster: '/videos/events-wedding.jpg' },
+  { id: 'v14', title: 'Maidstone', category: 'events', src: '/videos/events-maidstone.mp4', poster: '/videos/events-maidstone.jpg' },
+  { id: 'v15', title: 'Team Day', category: 'events', src: '/videos/events-team-day.mp4', poster: '/videos/events-team-day.jpg' },
+  { id: 'v16', title: 'Ferrari', category: 'events', src: '/videos/events-ferrari.mp4', poster: '/videos/events-ferrari.jpg' },
 ];
 
 const CATEGORY_LABELS: Record<Category, string> = {

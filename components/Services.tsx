@@ -1,160 +1,224 @@
-import React from 'react';
-import { Camera, Ruler, CheckCircle2, ArrowRight, Zap, Briefcase } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Camera, Ruler, CheckCircle2, Zap, Briefcase } from 'lucide-react';
 import { CTA } from './CTA';
+import {
+  PageHero,
+  SectionHeading,
+  PillTabs,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+  GlassCard,
+  ZoomPhoto,
+  BookCallButton,
+  GhostButton,
+  fadeUp,
+  stagger,
+  unsplash,
+  EASE,
+} from '../lib/motion';
 
-const ServiceCard = ({ title, description, icon, features, delay }: { title: string, description: string, icon: any, features: string[], delay: string }) => (
-  <div className={`group relative rounded-3xl border border-white/10 bg-surfaceHighlight/10 backdrop-blur-md overflow-hidden hover:border-white/20 hover:-translate-y-1 transition-all duration-500 animate-[fadeIn_0.5s_ease-out_${delay}_both]`}>
-    
-    {/* Hover Border Beam */}
-    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-      <div className="absolute bottom-0 right-0 w-full h-[1px] bg-gradient-to-r from-transparent via-prime-400/40 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-1000" />
-    </div>
+const SERVICE_TABS = [
+  {
+    id: 'real-estate',
+    label: 'Real Estate',
+    icon: Camera,
+    photo: unsplash('1613490493576-7fde63acd811', 1400),
+    description:
+      'For agents who demand the spotlight. We build cinematic identities that separate you from the noise. Our listing content is designed not just to show a home, but to sell a lifestyle.',
+    features: [
+      'Trend-Defining Vertical Reels',
+      'Cinematic 4K Listing Tours',
+      'HDR Bracketed Photography',
+      'AI Virtual Staging & Twilight',
+      'Agent Brand Identity Packages',
+    ],
+  },
+  {
+    id: 'builders',
+    label: 'Builders & Developers',
+    icon: Ruler,
+    photo: unsplash('1503387762-592deb58ef4e', 1400),
+    description:
+      'Documenting the art of construction. We partner with architects, builders, and developers to turn active job sites and finished masterpieces into powerful client-acquisition assets.',
+    features: [
+      'Project Lifecycle Documentation',
+      'Architectural Showcase Films',
+      'Before & After Transformations',
+      'Trend-Defining Vertical Reels',
+      'Portfolio Asset Creation',
+    ],
+  },
+];
 
-    {/* Inner Content */}
-    <div className="p-8 md:p-12 relative z-10 h-full flex flex-col">
-      <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-prime-500/10 group-hover:border-prime-500/30 transition-colors duration-500">
-        <div className="text-gray-300 group-hover:text-prime-400 transition-colors">
-          {icon}
-        </div>
-      </div>
-
-      <h3 className="text-3xl font-bold mb-4 text-white group-hover:text-gradient-gold transition-all">{title}</h3>
-      <p className="text-gray-400 text-lg mb-8 leading-relaxed">{description}</p>
-
-      <ul className="space-y-4 mt-auto">
-        {features.map((feature, i) => (
-          <li key={i} className="flex items-center gap-3 text-gray-300 group/item">
-            <CheckCircle2 size={18} className="text-prime-500/50 group-hover/item:text-prime-400 transition-colors shrink-0" />
-            <span className="group-hover/item:translate-x-1 transition-transform duration-300">{feature}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* Subtle Glow Background */}
-    <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-prime-500/10 rounded-full blur-[80px] group-hover:bg-prime-500/20 transition-all duration-700" />
-  </div>
-);
-
-const ModelCard = ({ title, subtitle, icon, features, highlight = false }: { title: string, subtitle: string, icon: any, features: string[], highlight?: boolean }) => (
-  <div className={`relative p-8 rounded-2xl border ${highlight ? 'border-prime-500/30 bg-prime-900/10' : 'border-white/5 bg-black/20'} hover:bg-white/5 transition-all duration-300 flex flex-col h-full group`}>
-    <div className="flex items-start justify-between mb-8">
-      <div>
-        <h4 className="text-2xl font-bold text-white mb-2">{title}</h4>
-        <p className="text-sm text-gray-400 font-medium tracking-wide uppercase">{subtitle}</p>
-      </div>
-      <div className={`p-3 rounded-xl border transition-colors ${highlight ? 'bg-prime-500/10 border-prime-500/20 text-prime-400' : 'bg-white/5 border-white/10 text-gray-500 group-hover:text-gray-300'}`}>
-        {icon}
-      </div>
-    </div>
-
-    <ul className="space-y-4 mt-auto mb-2">
-        {features.map((feature, i) => (
-          <li key={i} className="flex items-start gap-3 text-gray-300 group/item">
-            <CheckCircle2 size={18} className={`mt-0.5 shrink-0 transition-colors ${highlight ? 'text-prime-400' : 'text-gray-600 group-hover:text-gray-400'}`} />
-            <span className="text-sm md:text-base group-hover/item:translate-x-1 transition-transform duration-300">{feature}</span>
-          </li>
-        ))}
-    </ul>
-
-    {highlight && (
-      <div className="absolute inset-0 border border-prime-500/20 rounded-2xl animate-pulse-slow pointer-events-none" />
-    )}
-  </div>
-);
+const MODELS = [
+  {
+    title: 'Monthly Retainer',
+    subtitle: 'The Growth Partner',
+    icon: Zap,
+    highlight: true,
+    features: [
+      'Consistency generates compounding business',
+      'Most cost-effective (Save up to 30%)',
+      'Priority scheduling & Turnaround',
+      'Dedicated creative strategy sessions',
+      'Monthly analytics & performance review',
+    ],
+  },
+  {
+    title: 'Project Basis',
+    subtitle: 'The Sprint',
+    icon: Briefcase,
+    highlight: false,
+    features: [
+      'Flexible pay-per-shoot structure',
+      'Ideal for standalone projects',
+      'Standard 72-hour delivery window',
+      'Professional high-impact assets',
+      'No long-term commitment required',
+    ],
+  },
+];
 
 export const Services: React.FC = () => {
+  const [activeId, setActiveId] = useState(SERVICE_TABS[0].id);
+  const active = SERVICE_TABS.find((t) => t.id === activeId)!;
+
   return (
-    <div className="w-full pt-32 pb-20">
-      
-      {/* Header Section */}
-      <section className="px-6 max-w-7xl mx-auto mb-24 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 mb-8 backdrop-blur-sm">
-          <span className="text-xs font-medium text-prime-200 uppercase tracking-wider">Our Expertise</span>
-        </div>
-        <h1 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight">
-          Precision Content for the <br />
-          <span className="text-gradient-gold">Built World.</span>
-        </h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-          We don't just capture spaces; we engineer visual narratives that drive sales, elevate brands, and define market trends.
-        </p>
+    <div className="w-full pb-8">
+      <PageHero
+        photo={unsplash('1600596542815-27b88e39e1d7', 2500)}
+        photoAlt="Modern home exterior"
+        pill="Our Expertise"
+        title={
+          <>
+            Precision Content for the <br className="hidden md:block" />
+            <span className="text-gradient-gold">Built World.</span>
+          </>
+        }
+        subtitle="We don't just capture spaces; we engineer visual narratives that drive sales, elevate brands, and define market trends."
+      >
+        <BookCallButton />
+        <GhostButton onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
+          Explore Services
+        </GhostButton>
+      </PageHero>
+
+      {/* Main services (tabbed) */}
+      <section id="services" className="relative max-w-7xl mx-auto px-6 py-28 scroll-mt-24">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-prime-600/10 blur-[140px] rounded-full -z-10 pointer-events-none" />
+        <SectionHeading eyebrow="Who We Serve" title="Two specialties. One standard." />
+
+        <PillTabs tabs={SERVICE_TABS} active={activeId} onChange={setActiveId} layoutId="servicesTab" />
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="grid grid-cols-1 lg:grid-cols-5 gap-8"
+          >
+            <div className="lg:col-span-2 relative rounded-3xl overflow-hidden min-h-[360px] group">
+              <div className="absolute inset-0">
+                <ZoomPhoto src={active.photo} alt={active.label} />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              <div className="absolute bottom-0 p-8">
+                <h3 className="text-3xl font-bold">{active.label}</h3>
+              </div>
+            </div>
+
+            <GlassCard className="lg:col-span-3 p-8 md:p-10 flex flex-col">
+              <p className="text-gray-300 text-lg leading-relaxed mb-8">{active.description}</p>
+              <motion.ul initial="hidden" animate="show" variants={stagger} className="divide-y divide-white/5 mb-8">
+                {active.features.map((f) => (
+                  <motion.li
+                    key={f}
+                    variants={fadeUp}
+                    className="flex items-center gap-3 px-2 py-4 rounded-xl hover:bg-white/5 transition-colors"
+                  >
+                    <CheckCircle2 size={20} className="text-prime-500 shrink-0" />
+                    <span className="text-white font-medium">{f}</span>
+                  </motion.li>
+                ))}
+              </motion.ul>
+              <div className="mt-auto">
+                <BookCallButton
+                  label={`Book a ${active.label} Consult`}
+                  notes={`Interested in: ${active.label} services`}
+                  variant="gold"
+                />
+              </div>
+            </GlassCard>
+          </motion.div>
+        </AnimatePresence>
       </section>
 
-      {/* Main Services Grid */}
-      <section className="px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mb-32">
-        <ServiceCard 
-          title="Real Estate"
-          description="For agents who demand the spotlight. We build cinematic identities that separate you from the noise. Our listing content is designed not just to show a home, but to sell a lifestyle."
-          icon={<Camera size={28} />}
-          delay="0s"
-          features={[
-            "Trend-Defining Vertical Reels",
-            "Cinematic 4K Listing Tours",
-            "HDR Bracketed Photography",
-            "AI Virtual Staging & Twilight",
-            "Agent Brand Identity Packages"
-          ]}
+      {/* Engagement models */}
+      <section className="max-w-6xl mx-auto px-6 pb-28">
+        <SectionHeading
+          eyebrow="Engagement"
+          title="Flexible Investment Models"
+          subtitle="Choose the pace that fits your business growth. We prioritize long-term partnerships that yield compounding returns."
         />
-        
-        <ServiceCard 
-          title="Builders & Developers"
-          description="Documenting the art of construction. We partner with architects, builders, and developers to turn active job sites and finished masterpieces into powerful client-acquisition assets."
-          icon={<Ruler size={28} />}
-          delay="0.2s"
-          features={[
-            "Project Lifecycle Documentation",
-            "Architectural Showcase Films",
-            "Before & After Transformations",
-            "Trend-Defining Vertical Reels",
-            "Portfolio Asset Creation"
-          ]}
-        />
-      </section>
-
-      {/* Engagement Models */}
-      <section className="px-6 max-w-5xl mx-auto mb-32 animate-[fadeIn_0.5s_ease-out_0.4s_both]">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-4">Flexible Investment Models</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Choose the pace that fits your business growth. We prioritize long-term partnerships that yield compounding returns.
-          </p>
-        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <ModelCard 
-            title="Monthly Retainer"
-            subtitle="The Growth Partner"
-            icon={<Zap size={24} />}
-            highlight={true}
-            features={[
-              "Consistency generates compounding business",
-              "Most cost-effective (Save up to 30%)",
-              "Priority scheduling & Turnaround",
-              "Dedicated creative strategy sessions",
-              "Monthly analytics & performance review"
-            ]}
-          />
-          <ModelCard 
-            title="Project Basis"
-            subtitle="The Sprint"
-            icon={<Briefcase size={24} />}
-            features={[
-              "Flexible pay-per-shoot structure",
-              "Ideal for standalone projects",
-              "Standard 72-hour delivery window",
-              "Professional high-impact assets",
-              "No long-term commitment required"
-            ]}
-          />
+          {MODELS.map((m, i) => {
+            const Icon = m.icon;
+            return (
+              <Reveal key={m.title} from={i === 0 ? 'left' : 'right'} className="h-full">
+                <GlassCard highlight={m.highlight} beam={m.highlight} className="p-8 md:p-10 h-full flex flex-col">
+                  {m.highlight && (
+                    <span className="self-start bg-prime-500 text-white text-xs font-bold px-4 py-1.5 rounded-full tracking-widest uppercase shadow-lg shadow-prime-500/30 mb-6">
+                      Most Popular
+                    </span>
+                  )}
+                  <div className="flex items-start justify-between mb-8">
+                    <div>
+                      <h3 className="text-3xl font-bold mb-2">{m.title}</h3>
+                      <p className={`text-sm font-bold uppercase tracking-widest ${m.highlight ? 'text-prime-300' : 'text-gray-400'}`}>
+                        {m.subtitle}
+                      </p>
+                    </div>
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${
+                        m.highlight ? 'bg-prime-500/15 border-prime-500/30 text-prime-400' : 'bg-white/5 border-white/10 text-gray-400'
+                      }`}
+                    >
+                      <Icon size={22} />
+                    </div>
+                  </div>
+
+                  <StaggerGroup as="ul" className="space-y-3 mb-8">
+                    {m.features.map((f) => (
+                      <StaggerItem as="li" key={f} className="flex items-start gap-3 text-gray-200">
+                        <CheckCircle2 size={20} className={`shrink-0 mt-0.5 ${m.highlight ? 'text-prime-500' : 'text-gray-500'}`} />
+                        <span>{f}</span>
+                      </StaggerItem>
+                    ))}
+                  </StaggerGroup>
+
+                  <div className="mt-auto pt-6 border-t border-white/10">
+                    <BookCallButton
+                      label={`Start with ${m.title}`}
+                      notes={`Interested in: ${m.title} (${m.subtitle})`}
+                      variant={m.highlight ? 'gold' : 'light'}
+                    />
+                  </div>
+                </GlassCard>
+              </Reveal>
+            );
+          })}
         </div>
-        
-        <div className="mt-12 text-center">
-           <p className="text-sm text-gray-500 italic border border-white/5 inline-block px-6 py-2 rounded-full bg-black/30 backdrop-blur-md">
-             * Detailed pricing structures available upon consultation call.
-           </p>
-        </div>
+
+        <Reveal className="mt-12 text-center">
+          <p className="text-sm text-gray-500 italic border border-white/5 inline-block px-6 py-2 rounded-full bg-black/30 backdrop-blur-md">
+            * Detailed pricing structures available upon consultation call.
+          </p>
+        </Reveal>
       </section>
 
       {/* Bottom CTA */}

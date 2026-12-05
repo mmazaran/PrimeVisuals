@@ -446,17 +446,15 @@ export const Bookings: React.FC = () => {
                     {STEPS.map((step, i) => {
                         const Icon = step.icon;
                         return (
-                            <motion.div
-                                key={step.title}
-                                variants={fadeUp}
-                                className="relative p-8 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-prime-500/40 hover:-translate-y-1 transition-all"
-                            >
+                            <motion.div key={step.title} variants={fadeUp}>
+                            <div className="relative h-full p-8 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-prime-500/40 hover:-translate-y-1 transition-all">
                                 <span className="absolute top-6 right-8 text-6xl font-bold text-white/5">0{i + 1}</span>
                                 <div className="w-12 h-12 rounded-2xl bg-prime-500/15 border border-prime-500/30 flex items-center justify-center mb-6">
                                     <Icon className="text-prime-400" size={22} />
                                 </div>
                                 <h3 className="text-xl font-bold mb-2">{step.title}</h3>
                                 <p className="text-gray-400">{step.text}</p>
+                            </div>
                             </motion.div>
                         );
                     })}

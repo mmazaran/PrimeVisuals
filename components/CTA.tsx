@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { CAL_LINK } from '../lib/cal';
+import { Reveal } from '../lib/motion';
 
 // Plain iframe (not Cal's embed script) so this section can never trigger the popup.
 const CAL_IFRAME_SRC = `https://cal.com/${CAL_LINK}?theme=dark&layout=month_view`;
@@ -14,7 +15,7 @@ export const CTA: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
         {/* Left Side: Copy */}
-        <div className="text-left">
+        <Reveal from="left" className="text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 mb-6 backdrop-blur-sm">
             <Sparkles size={14} className="text-prime-400" />
             <span className="text-xs font-medium text-prime-200 uppercase tracking-wider">Brand Audit</span>
@@ -38,10 +39,10 @@ export const CTA: React.FC = () => {
                <p>Custom Engagement Roadmap</p>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Side: Cal.com booking calendar */}
-        <div className="relative">
+        <Reveal from="right" className="relative">
           <div className="glass-panel p-2 md:p-4 rounded-3xl border border-white/10 bg-black/40 shadow-2xl relative overflow-hidden">
             {/* Border Beam Effect */}
             <div className="absolute inset-0 pointer-events-none">
@@ -65,7 +66,7 @@ export const CTA: React.FC = () => {
           {/* Decorative floating elements behind form */}
           <div className="absolute -top-10 -right-10 w-20 h-20 bg-prime-500/20 rounded-full blur-2xl -z-10 animate-pulse-slow" />
           <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -z-10 animate-pulse-slow delay-1000" />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

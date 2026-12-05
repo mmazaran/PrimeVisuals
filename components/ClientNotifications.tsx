@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from "../lib/utils";
 import { AnimatedList } from "./magicui/AnimatedList";
+import { Reveal, Eyebrow, GlassCard } from "../lib/motion";
 
 interface Item {
   name: string
@@ -104,19 +105,25 @@ function AnimatedListDemo({
 }
 
 export const ClientNotifications: React.FC = () => {
-    return (
-      <section className="w-full px-6 py-24 border-t border-white/5 bg-black/40 relative overflow-hidden">
-        {/* Subtle background effects for section */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-prime-500/5 to-transparent pointer-events-none" />
-        
-        <div className="max-w-4xl mx-auto text-center">
-           <h2 className="text-3xl md:text-5xl font-bold mb-4">
-             What our client's <span className="text-gradient-gold">notifications</span> look like
-           </h2>
-           <p className="text-gray-400 mb-12">Constant activity. Constant growth.</p>
-           
-           <AnimatedListDemo />
-        </div>
-      </section>
-    )
-  }
+  return (
+    <section className="w-full px-6 py-28 border-t border-white/5 bg-black/40 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-prime-500/5 to-transparent pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <Reveal from="left" className="text-center lg:text-left">
+          <Eyebrow>Results You Can Feel</Eyebrow>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
+            What our client's <span className="text-gradient-gold">notifications</span> look like
+          </h2>
+          <p className="text-gray-400 text-lg">Constant activity. Constant growth.</p>
+        </Reveal>
+
+        <Reveal from="right">
+          <GlassCard className="p-4">
+            <AnimatedListDemo />
+          </GlassCard>
+        </Reveal>
+      </div>
+    </section>
+  )
+}

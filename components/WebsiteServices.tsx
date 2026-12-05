@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { PageHero, SectionHeading, StaggerGroup, StaggerItem, BorderBeam, ShineButton, GhostButton } from '../lib/motion';
 import { Code2, Cpu, Database, BarChart3, Users, ArrowRight, CheckCircle2, Loader2, Send, MessageSquare, ExternalLink, Globe } from 'lucide-react';
 
 interface ServiceCardProps {
@@ -38,9 +39,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon: Ico
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.5 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -8, scale: 1.01 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -49,14 +51,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon: Ico
         rotateY: springX,
         transformStyle: "preserve-3d",
       }}
-      className="group relative p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 w-full overflow-hidden"
+      className="group relative p-8 rounded-3xl glass-panel border border-white/10 hover:border-prime-500/40 transition-colors duration-300 w-full h-full overflow-hidden"
     >
+      <BorderBeam />
       {/* Hover Gradient Glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-prime-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       {/* Icon */}
-      <div className="relative z-10 mb-6 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-prime-500/30 group-hover:bg-prime-500/10 transition-colors duration-300">
-        <Icon className="w-6 h-6 text-gray-300 group-hover:text-prime-400 group-hover:scale-110 transition-all duration-300" />
+      <div className="relative z-10 mb-6 w-12 h-12 rounded-2xl bg-prime-500/15 flex items-center justify-center border border-prime-500/30 transition-colors duration-300">
+        <Icon className="w-6 h-6 text-prime-400 group-hover:scale-110 transition-all duration-300" />
       </div>
 
       {/* Content */}
@@ -139,7 +142,8 @@ const QuestionnaireForm: React.FC = () => {
   return (
     <div className="w-full max-w-3xl mx-auto relative">
       {/* Form Container */}
-      <div className="bg-zinc-900/50 backdrop-blur-md rounded-3xl border border-white/10 p-8 md:p-12 overflow-hidden relative">
+      <div className="glass-panel rounded-3xl border border-prime-500/30 p-8 md:p-12 overflow-hidden relative">
+        <BorderBeam strong />
 
         <div className="absolute top-0 right-0 w-64 h-64 bg-prime-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
@@ -319,19 +323,16 @@ const PortfolioSection: React.FC = () => {
 
   return (
     <div className="w-full max-w-7xl mx-auto mb-32">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-white mb-4">See our latest work</h2>
-        <div className="w-24 h-1 bg-prime-500 mx-auto rounded-full opacity-50" />
-      </div>
+      <SectionHeading eyebrow="Portfolio" title="See our latest work" />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {projects.map((project, index) => (
+          <StaggerItem key={index} className="h-full">
           <a
-            key={index}
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-prime-500/30 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:bg-white/10"
+            className="group relative block h-full p-8 rounded-3xl glass-panel border border-white/10 hover:border-prime-500/40 overflow-hidden transition-all duration-300 hover:-translate-y-2"
           >
             <div className="flex justify-between items-start mb-4">
               <div className="p-3 bg-white/5 rounded-xl border border-white/10 group-hover:border-prime-500/30 transition-colors">
@@ -350,16 +351,14 @@ const PortfolioSection: React.FC = () => {
             {/* Hover Gradient */}
             <div className="absolute inset-0 bg-gradient-to-br from-prime-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
           </a>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
     </div>
   );
 };
 
 export const WebsiteServices: React.FC = () => {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 100]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
 
   const services = [
     {
@@ -396,63 +395,37 @@ export const WebsiteServices: React.FC = () => {
 
 
 
-  const imageY = useTransform(scrollY, [0, 500], [0, 200]);
-  const imageOpacity = useTransform(scrollY, [0, 500], [1, 0]);
 
   return (
-    <div className="relative min-h-screen w-full pt-32 pb-20">
+    <div className="relative min-h-screen w-full pb-8">
 
-      {/* Parallax Background Image */}
-      <motion.div
-        style={{ y: imageY, opacity: imageOpacity }}
-        className="absolute inset-0 w-full h-[120vh] z-0 pointer-events-none"
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030303]/50 to-[#030303] z-10" />
-        <img
-          src="https://images.unsplash.com/photo-1678347123725-2d0d31bc06bd?q=80&w=3000&auto=format&fit=crop"
-          alt="Digital Services Background"
-          className="w-full h-full object-cover opacity-60"
-        />
-      </motion.div>
-
-      {/* Background Decor - Parallax Shapes */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <motion.div style={{ y: y1 }} className="absolute top-20 left-10 w-96 h-96 bg-prime-600/5 rounded-full blur-3xl mix-blend-screen" />
-        <motion.div style={{ y: y2 }} className="absolute bottom-40 right-10 w-[30rem] h-[30rem] bg-indigo-500/5 rounded-full blur-3xl mix-blend-screen" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col items-center">
-
-        {/* Header Section */}
-        <div className="text-center max-w-3xl mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-prime-400 animate-pulse" />
-            <span className="text-xs font-medium text-prime-200 uppercase tracking-wide">Web Development & AI</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight"
-          >
+      <PageHero
+        photo="https://images.unsplash.com/photo-1678347123725-2d0d31bc06bd?q=80&w=3000&auto=format&fit=crop"
+        photoAlt="Digital Services Background"
+        pill="Web Development & AI"
+        title={
+          <>
             Digital Ecosystems <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-prime-200 via-prime-400 to-prime-600">Built for Growth.</span>
-          </motion.h1>
+            <span className="text-gradient-gold">Built for Growth.</span>
+          </>
+        }
+        subtitle="We don't just build websites. We build automated high-performance sales engines."
+      >
+        <ShineButton onClick={() => document.getElementById('questionnaire')?.scrollIntoView({ behavior: 'smooth' })}>
+          Get Your Custom Strategy
+        </ShineButton>
+        <GhostButton onClick={() => document.getElementById('web-services')?.scrollIntoView({ behavior: 'smooth' })}>
+          Explore Services
+        </GhostButton>
+      </PageHero>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-gray-400 leading-relaxed"
-          >
-            We don't just build websites. We build automated high-performance sales engines.
-          </motion.p>
+      {/* Background Decor */}
+      <div className="absolute top-[90vh] left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-prime-600/10 blur-[140px] rounded-full pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 flex flex-col items-center">
+
+        <div id="web-services" className="w-full scroll-mt-24">
+          <SectionHeading eyebrow="What We Build" title={<>Everything your business needs <span className="text-gradient-gold">online.</span></>} />
         </div>
 
         {/* Services Grid */}
@@ -461,7 +434,7 @@ export const WebsiteServices: React.FC = () => {
             <ServiceCard
               key={index}
               {...service}
-              delay={0.3 + index * 0.1}
+              delay={(index % 3) * 0.1}
             />
           ))}
         </div>
@@ -478,10 +451,12 @@ export const WebsiteServices: React.FC = () => {
 
         {/* Pricing / Call to Action -> Replaced with Questionnaire */}
         <motion.div
+          id="questionnaire"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="w-full mb-20"
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full mb-20 scroll-mt-24"
         >
           <QuestionnaireForm />
         </motion.div>

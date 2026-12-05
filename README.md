@@ -69,7 +69,7 @@ prime-visuals/
 
 ## External Integrations
 
-- **Calendly** - Booking/scheduling
+- **Cal.com** - Booking/scheduling
 - **ElevenLabs ConvAI** - AI chatbot widget
 - **Lead Connector HQ** - Form submissions
 

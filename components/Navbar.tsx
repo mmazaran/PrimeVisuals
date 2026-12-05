@@ -48,13 +48,21 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           <button
             onClick={() => handleNavClick('/Services')}
             className={`text-sm hover:text-white transition-colors relative group ${isActive('/Services') ? 'text-white' : 'text-gray-400'}`}
           >
             Services
             <span className={`absolute -bottom-1 left-0 h-[1px] bg-prime-400 transition-all ${isActive('/Services') ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+          </button>
+
+          <button
+            onClick={() => handleNavClick('/OurWork')}
+            className={`text-sm hover:text-white transition-colors relative group ${isActive('/OurWork') ? 'text-white' : 'text-gray-400'}`}
+          >
+            Our Work
+            <span className={`absolute -bottom-1 left-0 h-[1px] bg-prime-400 transition-all ${isActive('/OurWork') ? 'w-full' : 'w-0 group-hover:w-full'}`} />
           </button>
 
           <button
@@ -99,7 +107,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-gray-300 hover:text-white"
+          className="lg:hidden text-gray-300 hover:text-white"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -108,12 +116,18 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col gap-4 md:hidden animate-fade-in-down h-screen">
+        <div className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col gap-4 lg:hidden animate-fade-in-down h-screen">
           <button
             onClick={() => handleNavClick('/Services')}
             className={`text-lg text-left ${isActive('/Services') ? 'text-white font-bold' : 'text-gray-300'}`}
           >
             Services
+          </button>
+          <button
+            onClick={() => handleNavClick('/OurWork')}
+            className={`text-lg text-left ${isActive('/OurWork') ? 'text-white font-bold' : 'text-gray-300'}`}
+          >
+            Our Work
           </button>
           <button
             onClick={() => handleNavClick('/CaseStudies')}

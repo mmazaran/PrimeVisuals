@@ -27,10 +27,8 @@ export const Hero: React.FC = () => {
 
   const closeModal = () => setModalType(null);
 
-  const openCalendly = () => {
-    if ((window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({ url: 'https://calendly.com/primevisualsny/discoverycall' });
-    }
+  const openBooking = () => {
+    window.open('https://cal.com/primevisuals/30min', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -75,7 +73,7 @@ export const Hero: React.FC = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 animate-[fadeIn_1.1s_ease-out_0.6s_both] z-10 mb-20">
-          <PulsatingButton onClick={openCalendly} pulseColor="#cb7a32">
+          <PulsatingButton onClick={openBooking} pulseColor="#cb7a32">
             <span className="relative flex items-center gap-2">
               Book a Strategy Call <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </span>

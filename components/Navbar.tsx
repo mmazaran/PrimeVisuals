@@ -24,10 +24,8 @@ export const Navbar: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
-  const openCalendly = () => {
-    if ((window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({ url: 'https://calendly.com/primevisualsny/discoverycall' });
-    }
+  const openBooking = () => {
+    window.open('https://cal.com/primevisuals/30min', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -94,7 +92,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           <button
-            onClick={openCalendly}
+            onClick={openBooking}
             className="bg-white text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-prime-100 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]"
           >
             Book Consultation
@@ -144,7 +142,7 @@ export const Navbar: React.FC = () => {
             Realtor Bookings
           </button>
           <button
-            onClick={openCalendly}
+            onClick={openBooking}
             className="w-full bg-prime-500 text-white py-3 rounded-lg font-medium mt-4"
           >
             Book Consultation
